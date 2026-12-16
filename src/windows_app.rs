@@ -104,11 +104,14 @@ fn run() -> Result<()> {
     settings.append(&rain)?;
     settings.append(&storm)?;
     let rain_visible = CheckMenuItem::new("تشغيل المطر", true, true, None);
+    let mut startup_enabled = crate::startup::enabled().unwrap_or(false);
+    let startup = CheckMenuItem::new("التشغيل عند بدء النظام", true, startup_enabled, None);
     let pause = MenuItem::new("إيقاف مؤقت", true, None);
     let exit = MenuItem::new("إغلاق Matr نهائيًا", true, None);
     menu.append(&styles)?;
     menu.append(&settings)?;
     menu.append(&rain_visible)?;
+    menu.append(&startup)?;
     menu.append(&PredefinedMenuItem::separator())?;
     menu.append(&pause)?;
     menu.append(&exit)?;
@@ -152,7 +155,13 @@ fn run() -> Result<()> {
                 stop_sound();
                 return Ok(());
             }
-            if event.id == *pause.id() {
+            if event.id == *startup.id() {
+                match crate::startup::set_enabled(!startup_enabled) {
+                    Ok(()) => startup_enabled = !startup_enabled,
+                    Err(error) => show_error(&format!("{error:#}")),
+                }
+                startup.set_checked(startup_enabled);
+            } else if event.id == *pause.id() {
                 paused = !paused;
                 pause.set_text(if paused {
                     "استئناف التشغيل"

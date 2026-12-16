@@ -254,6 +254,8 @@ pub struct App {
     rain_item: CheckMenuItem,
     storm_item: CheckMenuItem,
     visible_item: CheckMenuItem,
+    startup_item: CheckMenuItem,
+    startup_enabled: bool,
     pause_item: MenuItem,
     exit_item: MenuItem,
 }
@@ -280,11 +282,18 @@ impl App {
         sounds.append(&rain_item)?;
         sounds.append(&storm_item)?;
         let visible_item = CheckMenuItem::new("تشغيل المطر", true, true, None);
+        let startup_enabled = crate::startup::enabled().unwrap_or_else(|error| {
+            eprintln!("Matr startup: {error:#}");
+            false
+        });
+        let startup_item =
+            CheckMenuItem::new("التشغيل عند بدء النظام", true, startup_enabled, None);
         let pause_item = MenuItem::new("إيقاف مؤقت", true, None);
         let exit_item = MenuItem::new("إغلاق Matr نهائيًا", true, None);
         menu.append(&styles)?;
         menu.append(&sounds)?;
         menu.append(&visible_item)?;
+        menu.append(&startup_item)?;
         menu.append(&PredefinedMenuItem::separator())?;
         menu.append(&pause_item)?;
         menu.append(&exit_item)?;
@@ -312,6 +321,8 @@ impl App {
             rain_item,
             storm_item,
             visible_item,
+            startup_item,
+            startup_enabled,
             pause_item,
             exit_item,
         })
@@ -352,6 +363,19 @@ impl App {
                     self.realistic_item.set_checked(realistic);
                     redraw = true;
                 }
+            } else if id == *self.startup_item.id() {
+                let enabled = !self.startup_enabled;
+                match crate::startup::set_enabled(enabled) {
+                    Ok(()) => {
+                        self.startup_enabled = enabled;
+                        self.startup_item.set_text("التشغيل عند بدء النظام");
+                    }
+                    Err(error) => {
+                        eprintln!("Matr startup: {error:#}");
+                        self.startup_item.set_text("تعذر حفظ خيار بدء النظام");
+                    }
+                }
+                self.startup_item.set_checked(self.startup_enabled);
             } else if id == *self.visible_item.id() {
                 self.visible = !self.visible;
                 self.visible_item.set_checked(self.visible);

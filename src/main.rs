@@ -1,5 +1,7 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+mod startup;
+
 #[cfg(windows)]
 mod overlay;
 #[cfg(windows)]
