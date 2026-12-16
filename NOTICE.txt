@@ -1,0 +1,19 @@
+Cartoon rain animation
+“Rain Falling Overlay” by Telar Labs
+https://clips.telarlabs.net/clip/rain-falling-overlay-loop/
+Free for personal and commercial use. Converted to a transparent animation.
+
+Realistic rain animation
+Generated for Matr.
+
+Rain audio
+“Rain Ambience (loop)” by vinish.dev
+https://vinish.dev/free-sound-effects/weather-ambience
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Converted to WAV.
+
+Storm audio
+“Rhumphries - rbh-thunder-storm.ogg” by RHumphries
+https://commons.wikimedia.org/wiki/File:Rhumphries_-_rbh-thunder-storm.ogg
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Resampled, volume adjusted and faded at the loop boundaries.
