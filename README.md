@@ -26,7 +26,7 @@
 على Ubuntu وDebian ثبّت مكتبات البناء التالية
 
 ```sh
-sudo apt install build-essential pkg-config libgtk-3-dev libgtk-layer-shell-dev libayatana-appindicator3-dev libasound2-dev
+sudo apt install build-essential pkg-config libgtk-3-dev libgtk-layer-shell-dev libayatana-appindicator3-dev libasound2-dev libxdo-dev
 cargo build --release --locked
 ```
 
